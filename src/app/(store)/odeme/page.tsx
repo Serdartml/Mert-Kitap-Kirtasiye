@@ -11,7 +11,7 @@ import { PanelSkeleton } from "@/components/Skeletons";
 import { getCurrentUser } from "@/lib/auth";
 import { cartTotals, getCart } from "@/lib/cart";
 import { db } from "@/lib/db";
-import { COURIER_CITY, courierEstimate, courierFeeKurus, isCourierDistrict } from "@/lib/delivery";
+import { COURIER_CITY, courierEstimate, courierFeeKurus, isCourierDistrict, ONLINE_PAYMENT_OPEN } from "@/lib/delivery";
 import { formatPrice } from "@/lib/format";
 import { isCardPaymentEnabled } from "@/lib/paytr";
 import { site } from "@/lib/site";
@@ -127,7 +127,9 @@ async function CheckoutContent({ searchParams }: PageProps) {
           <dl className="mt-2 space-y-2 border-t border-neutral-200 pt-3 text-sm">
             <div className="flex justify-between">
               <dt className="text-neutral-600">Teslimat</dt>
-              <dd className="text-right font-bold">{courierFeeKurus(subtotalKurus) > 0 ? `Mağazadan ücretsiz; kurye ile ${formatPrice(courierFeeKurus(subtotalKurus))}` : "Ücretsiz"}</dd>
+              <dd className="text-right font-bold">
+                {!ONLINE_PAYMENT_OPEN ? "Mağazadan, ücretsiz" : courierFeeKurus(subtotalKurus) > 0 ? `Mağazadan ücretsiz; kurye ile ${formatPrice(courierFeeKurus(subtotalKurus))}` : "Ücretsiz"}
+              </dd>
             </div>
             {discountKurus > 0 && (
               <div className="flex justify-between gap-3">
@@ -136,7 +138,7 @@ async function CheckoutContent({ searchParams }: PageProps) {
               </div>
             )}
             <div className="flex justify-between text-base">
-              <dt className="font-extrabold">Toplam{courierFeeKurus(subtotalKurus) > 0 ? " (teslimat hariç)" : ""}</dt>
+              <dt className="font-extrabold">Toplam{ONLINE_PAYMENT_OPEN && courierFeeKurus(subtotalKurus) > 0 ? " (teslimat hariç)" : ""}</dt>
               <dd className="font-extrabold">{formatPrice(totalKurus)}</dd>
             </div>
           </dl>

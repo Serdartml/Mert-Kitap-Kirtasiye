@@ -5,6 +5,11 @@ import { site } from "./site";
 // saatine kadar teslim edilir. Ücret 100 TL (KDV dahil), ürün toplamı 1.000 TL ve üzerindeyse ücretsiz.
 // Yasal metinler de bu değerleri kullanır (lib/legal-content.ts, shippingTerms). İstemci bileşenleri de içe aktarır.
 
+// Kartla online ödeme (PayTR) ve ona bağlı kurye ile teslim AÇIK mı. 2026-12-02'de PayTR canlı moda geçti ve açıldı
+// (ENV_FILE'da PAYTR_TEST_MODE="0"). false yapılırsa ödeme sayfasında yalnızca "mağazadan teslim, mağazada öde" görünür,
+// yasal metinler de buna göre yazılır (lib/legal-content.ts, liveCommerce).
+export const ONLINE_PAYMENT_OPEN = true;
+
 export const PICKUP_DELIVERY = "magaza";
 export const COURIER_DELIVERY = "kurye";
 export type DeliveryMethod = typeof PICKUP_DELIVERY | typeof COURIER_DELIVERY;

@@ -105,7 +105,7 @@ export default function CheckoutForm({ defaults, pickup, subtotalKurus, discount
             ))}
           </ChoiceCard>
 
-          {cardPayment ? (
+          {cardPayment && (
             <ChoiceCard
               name="teslimat"
               value={COURIER_DELIVERY}
@@ -122,14 +122,6 @@ export default function CheckoutForm({ defaults, pickup, subtotalKurus, discount
                 kapıda ödeme yoktur.
               </span>
             </ChoiceCard>
-          ) : (
-            <div className="flex gap-3 rounded-xl border border-dashed border-neutral-300 p-4 text-neutral-500">
-              <Bike size={22} className="mt-0.5 shrink-0" aria-hidden />
-              <div className="text-sm">
-                <p className="font-extrabold">İzmir içi kurye ile teslim</p>
-                <p className="mt-1">Şu an kullanılamıyor.</p>
-              </div>
-            </div>
           )}
         </fieldset>
 

@@ -2,6 +2,7 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { Prisma } from "@prisma/client";
 import { db } from "./db";
+import { ONLINE_PAYMENT_OPEN } from "./delivery";
 import { CARD_PAYMENT } from "./order-status";
 import { site } from "./site";
 
@@ -38,8 +39,9 @@ function paytrConfig(): PaytrConfig | null {
   return { merchantId, merchantKey, merchantSalt, testMode: process.env.PAYTR_TEST_MODE?.trim() === "1" };
 }
 
+// Yeni kartlı sipariş alınır mı. Kapalıyken de bildirim ve ödeme sayfası çalışır (yarım kalmış siparişler kapanabilsin).
 export function isCardPaymentEnabled(): boolean {
-  return paytrConfig() !== null;
+  return ONLINE_PAYMENT_OPEN && paytrConfig() !== null;
 }
 
 export function isPaytrTestMode(): boolean {

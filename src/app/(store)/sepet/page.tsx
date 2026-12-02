@@ -11,6 +11,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { ORDER_DISCOUNT_LABEL } from "@/lib/campaign";
 import { campaignHintFor } from "@/lib/campaign-server";
 import { cartTotals, getCart } from "@/lib/cart";
+import { ONLINE_PAYMENT_OPEN } from "@/lib/delivery";
 import { formatPrice } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -129,7 +130,7 @@ async function CartContent() {
             </div>
             <div className="flex justify-between">
               <dt className="text-neutral-600">Teslimat</dt>
-              <dd className="text-right text-neutral-500">Mağazadan ücretsiz; İzmir içi kurye ödeme adımında</dd>
+              <dd className="text-right text-neutral-500">{ONLINE_PAYMENT_OPEN ? "Mağazadan ücretsiz; İzmir içi kurye ödeme adımında" : "Mağazadan, ücretsiz"}</dd>
             </div>
             {discountKurus > 0 && (
               <div className="flex justify-between gap-3">

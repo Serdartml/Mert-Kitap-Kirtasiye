@@ -1,4 +1,4 @@
-import { COURIER_DISTRICTS, COURIER_FEE_KURUS, COURIER_FREE_OVER_KURUS, SAME_DAY_CUTOFF } from "@/lib/delivery";
+import { COURIER_DISTRICTS, COURIER_FEE_KURUS, COURIER_FREE_OVER_KURUS, ONLINE_PAYMENT_OPEN, SAME_DAY_CUTOFF } from "@/lib/delivery";
 import { site } from "@/lib/site";
 
 // Yasal metinler avukat onayından geçti (2026-11). Metinlerde esaslı değişiklik yapılırsa yeniden inceletin ve bu süre
@@ -52,8 +52,8 @@ export interface CommerceMode {
   onlinePayment: boolean;
   shipping: boolean;
 }
-// Kartla ödeme (PayTR) ve kuryeyle kapına teslim 2026-11-27'de açıldı: canlı ile hedef model artık aynı.
-export const liveCommerce: CommerceMode = { onlinePayment: true, shipping: true };
+// Kartla ödeme (PayTR) ve kuryeyle kapına teslim kodda hazır; tek anahtarla açılır (lib/delivery.ts, ONLINE_PAYMENT_OPEN).
+export const liveCommerce: CommerceMode = { onlinePayment: ONLINE_PAYMENT_OPEN, shipping: ONLINE_PAYMENT_OPEN };
 export const plannedCommerce: CommerceMode = { onlinePayment: true, shipping: true };
 
 // Adrese teslim koşulları (işletme kararı, 2026-11-09). Teslimatı kargo firması değil mağazanın kendi kuryesi yapar.
